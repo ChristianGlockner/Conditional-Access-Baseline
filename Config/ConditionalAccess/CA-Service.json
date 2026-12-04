@@ -1,17 +1,10 @@
 {
   "id": "ca-service",
   "displayName": "CA-Service",
-  "state": "enabled",
-  "createdDateTime": "2026-12-04T09:00:00Z",
-  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "description": "Regeln für die Gruppe Service-Accounts. Die Gruppe vor dem Ausrollen durch die echte Dienstkonten-Gruppe ersetzen.",
   "tags": [
-    "standards",
-    "CIS",
-    "CISA",
-    "NCSC",
-    "Entra-Standard"
+    "Service"
   ],
-  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
   "sharedConditions": {
     "users": {
       "includeGroups": [
@@ -23,6 +16,7 @@
     {
       "id": "ca300",
       "displayName": "CA300-Service-IdentityProtection-AnyApp-AnyPlatform-MFA",
+      "description": "MFA für interaktive Dienstkonten.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -36,7 +30,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "mfa"
           ]
@@ -46,6 +40,7 @@
     {
       "id": "ca301",
       "displayName": "CA301-Service-AttackSurfaceReduction-AllApps-AnyPlatform-BlockUntrustedLocations",
+      "description": "Dienstkonten außerhalb vertrauenswürdiger Standorte blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -61,13 +56,13 @@
             "All"
           ],
           "excludeLocations": [
-            "Trusted-Locations"
+            "AllTrusted"
           ]
         }
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]

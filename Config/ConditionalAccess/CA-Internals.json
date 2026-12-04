@@ -1,17 +1,10 @@
 {
   "id": "ca-internals",
   "displayName": "CA-Internals",
-  "state": "enabled",
-  "createdDateTime": "2026-12-04T09:00:00Z",
-  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "description": "Regeln für interne Benutzer. Gäste sind aus diesem Plan ausgenommen, Dienstkonten und Agenten haben eigene Pläne.",
   "tags": [
-    "standards",
-    "CIS",
-    "CISA",
-    "NCSC",
-    "Entra-Standard"
+    "Internals"
   ],
-  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
   "sharedConditions": {
     "users": {
       "includeUsers": [
@@ -19,13 +12,21 @@
       ],
       "excludeGroups": [
         "Break-glass"
-      ]
+      ],
+      "excludeGuestsOrExternalUsers": {
+        "guestOrExternalUserTypes": "internalGuest,b2bCollaborationGuest,b2bCollaborationMember,b2bDirectConnectUser,otherExternalUser,serviceProvider",
+        "externalTenants": {
+          "@odata.type": "#microsoft.graph.conditionalAccessAllExternalTenants",
+          "membershipKind": "all"
+        }
+      }
     }
   },
   "rules": [
     {
       "id": "ca202",
       "displayName": "CA202-Internals-IdentityProtection-AllApps-WindowsMacOS-SigninFrequency-UnmanagedDevices",
+      "description": "Anmeldehäufigkeit von 4 Stunden für nicht verwaltete Windows- und macOS-Geräte.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -41,6 +42,12 @@
             "windows",
             "macOS"
           ]
+        },
+        "devices": {
+          "deviceFilter": {
+            "mode": "exclude",
+            "rule": "device.deviceOwnership -eq \"Company\" -or device.isCompliant -eq True"
+          }
         }
       },
       "controls": {
@@ -49,7 +56,8 @@
             "isEnabled": true,
             "type": "hours",
             "value": 4,
-            "frequencyInterval": "timeBased"
+            "frequencyInterval": "timeBased",
+            "authenticationType": "primaryAndSecondaryAuthentication"
           }
         }
       }
@@ -57,6 +65,7 @@
     {
       "id": "ca203",
       "displayName": "CA203-Internals-AppProtection-MicrosoftIntuneEnrollment-AnyPlatform-MFA",
+      "description": "MFA für die Intune-Registrierung.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -67,7 +76,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "mfa"
           ]
@@ -77,6 +86,7 @@
     {
       "id": "ca204",
       "displayName": "CA204-Internals-AttackSurfaceReduction-AllApps-AnyPlatform-BlockUnknownPlatforms",
+      "description": "Nicht erkannte Plattformen blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -95,7 +105,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
@@ -105,6 +115,7 @@
     {
       "id": "ca205",
       "displayName": "CA205-Internals-BaseProtection-AnyApp-Windows-CompliantorAADHJ",
+      "description": "Windows nur von einem konformen Gerät oder einem hybrid eingebundenen Gerät.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -123,7 +134,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "compliantDevice",
             "domainJoinedDevice"
@@ -133,7 +144,8 @@
     },
     {
       "id": "ca206",
-      "displayName": "CA206-Internals-IdentityProtection-AllApps-AnyPlatform-PersistentBrowser",
+      "displayName": "CA206-Internals-IdentityProtection-AllApps-AnyPlatform-PersistentBrowser-Unmanaged",
+      "description": "Keine persistente Browsersitzung auf nicht verwalteten Geräten.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -142,8 +154,14 @@
           ]
         },
         "clientAppTypes": [
-          "all"
-        ]
+          "browser"
+        ],
+        "devices": {
+          "deviceFilter": {
+            "mode": "exclude",
+            "rule": "device.deviceOwnership -eq \"Company\" -or device.isCompliant -eq True"
+          }
+        }
       },
       "controls": {
         "sessionControls": {
@@ -157,6 +175,7 @@
     {
       "id": "ca208",
       "displayName": "CA208-Internals-BaseProtection-AnyApp-MacOS-Compliant",
+      "description": "macOS nur von einem konformen Gerät.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -175,7 +194,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "compliantDevice"
           ]

@@ -1,17 +1,10 @@
 {
   "id": "ca-agents",
   "displayName": "CA-Agents",
-  "state": "enabled",
-  "createdDateTime": "2026-12-04T09:00:00Z",
-  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "description": "Regeln für Agent-Identitäten. Standard ist Block, Ausnahmen werden im Plan ergänzt.",
   "tags": [
-    "standards",
-    "CIS",
-    "CISA",
-    "NCSC",
-    "Entra-Standard"
+    "Agents"
   ],
-  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
   "sharedConditions": {
     "agents": {
       "includeAgentUsers": [
@@ -23,6 +16,7 @@
     {
       "id": "ca501",
       "displayName": "CA501-Agents-IdentityProtection-AnyApp-AnyPlatform-Block-HighRiskAgent",
+      "description": "Agenten mit hohem Benutzerrisiko blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -39,7 +33,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
@@ -49,6 +43,7 @@
     {
       "id": "ca502",
       "displayName": "CA502-Agents-AttackSurfaceReduction-AllAgentIdentities-AllAgentResources-BLOCK",
+      "description": "Agenten standardmäßig blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -62,7 +57,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
@@ -72,6 +67,7 @@
     {
       "id": "ca503",
       "displayName": "CA503-Agents-BaseProtection-AllAgentUsers-RequireCompliantDevice",
+      "description": "Agenten nur von einem konformen Gerät.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -85,7 +81,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "compliantDevice"
           ]
@@ -95,6 +91,7 @@
     {
       "id": "ca505",
       "displayName": "CA505-Agents-AttackSurfaceReduction-AllAgentUsers-AllResources-RequireCompliantNetwork",
+      "description": "Agenten außerhalb vertrauenswürdiger Standorte blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -107,13 +104,16 @@
         ],
         "locations": {
           "includeLocations": [
-            "Compliant-Network"
+            "All"
+          ],
+          "excludeLocations": [
+            "AllTrusted"
           ]
         }
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]

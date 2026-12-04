@@ -1,17 +1,10 @@
 {
   "id": "ca-global",
   "displayName": "CA-Global",
-  "state": "enabled",
-  "createdDateTime": "2026-12-04T09:00:00Z",
-  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "description": "Basis für alle Benutzer. Gilt zusätzlich zu den Plänen für Admins, Benutzer, Gäste, Dienstkonten und Agenten. Die Gruppe Break-glass vor dem Ausrollen ersetzen.",
   "tags": [
-    "standards",
-    "CIS",
-    "CISA",
-    "NCSC",
-    "Entra-Standard"
+    "Global"
   ],
-  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
   "sharedConditions": {
     "users": {
       "includeUsers": [
@@ -26,6 +19,7 @@
     {
       "id": "ca000",
       "displayName": "CA000-Global-IdentityProtection-AnyApp-AnyPlatform-MFA",
+      "description": "MFA für alle Benutzer und alle Cloud-Apps.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -39,7 +33,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "mfa"
           ]
@@ -49,6 +43,7 @@
     {
       "id": "ca002",
       "displayName": "CA002-Global-IdentityProtection-AnyApp-AnyPlatform-Block-LegacyAuthentication",
+      "description": "Legacy-Authentifizierung blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -63,7 +58,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
@@ -73,6 +68,7 @@
     {
       "id": "ca003",
       "displayName": "CA003-Global-BaseProtection-RegisterOrJoin-AnyPlatform-MFA",
+      "description": "MFA für Geräteregistrierung und Sicherheitsinformationen.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -84,7 +80,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "mfa"
           ]
@@ -93,7 +89,8 @@
     },
     {
       "id": "ca004",
-      "displayName": "CA004-Global-IdentityProtection-AnyApp-AnyPlatform-Block-DeviceCode",
+      "displayName": "CA004-Global-IdentityProtection-AnyApp-AnyPlatform-AuthenticationFlows",
+      "description": "Device-Code-Flow und Authentication Transfer blockieren.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -110,7 +107,7 @@
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
@@ -119,7 +116,8 @@
     },
     {
       "id": "ca005",
-      "displayName": "CA005-Global-DataProtection-Office365-iOSandAndroid-AppProtection",
+      "displayName": "CA005-Global-DataProtection-Office365-iOSandAndroid-Unmanaged-AppProtection",
+      "description": "App-Schutz für nicht verwaltete iOS- und Android-Clients an Office 365.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -127,85 +125,71 @@
             "Office365"
           ]
         },
+        "clientAppTypes": [
+          "browser",
+          "mobileAppsAndDesktopClients"
+        ],
         "platforms": {
           "includePlatforms": [
-            "iOS",
-            "android"
+            "android",
+            "iOS"
           ]
         },
-        "clientAppTypes": [
-          "mobileAppsAndDesktopClients"
-        ]
+        "devices": {
+          "deviceFilter": {
+            "mode": "exclude",
+            "rule": "device.isCompliant -eq True -and device.deviceOwnership -eq \"Company\""
+          }
+        }
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "compliantApplication"
           ]
-        }
-      }
-    },
-    {
-      "id": "ca006",
-      "displayName": "CA006-Global-DataProtection-Office365-AnyPlatform-AppEnforcedRestrictions",
-      "state": "enabled",
-      "conditions": {
-        "applications": {
-          "includeApplications": [
-            "Office365"
-          ]
         },
-        "clientAppTypes": [
-          "browser"
-        ]
-      },
-      "controls": {
         "sessionControls": {
           "applicationEnforcedRestrictions": {
             "isEnabled": true
-          },
-          "cloudAppSecurity": {
-            "isEnabled": true,
-            "cloudAppSecurityType": "monitorOnly"
           }
         }
       }
     },
     {
-      "id": "ca007",
-      "displayName": "CA007-Global-AttackSurfaceReduction-AnyApp-AnyPlatform-Block-CountryAllowList",
+      "id": "ca006",
+      "displayName": "CA006-Global-DataProtection-Office365-Browser-Unmanaged-AppEnforcedRestrictions",
+      "description": "App-erzwungene Einschränkungen für nicht verwaltete Browser an Exchange und SharePoint.",
       "state": "enabled",
       "conditions": {
         "applications": {
           "includeApplications": [
-            "All"
+            "00000002-0000-0ff1-ce00-000000000000",
+            "00000003-0000-0ff1-ce00-000000000000"
           ]
         },
         "clientAppTypes": [
-          "all"
+          "browser"
         ],
-        "locations": {
-          "includeLocations": [
-            "All"
-          ],
-          "excludeLocations": [
-            "Allowed-Countries"
-          ]
+        "devices": {
+          "deviceFilter": {
+            "mode": "exclude",
+            "rule": "device.isCompliant -eq True -and device.deviceOwnership -eq \"Company\""
+          }
         }
       },
       "controls": {
-        "grantControls": {
-          "operator": "AND",
-          "builtInControls": [
-            "block"
-          ]
+        "sessionControls": {
+          "applicationEnforcedRestrictions": {
+            "isEnabled": true
+          }
         }
       }
     },
     {
       "id": "ca008",
       "displayName": "CA008-Global-IdentityProtection-AnyApp-AnyPlatform-Block-HighSignInRisk",
+      "description": "Hohes Anmelderisiko blockieren. Eigene Regel, nicht mit dem Benutzerrisiko kombiniert.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -217,13 +201,12 @@
           "all"
         ],
         "signInRiskLevels": [
-          "high",
-          "medium"
+          "high"
         ]
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
@@ -233,6 +216,7 @@
     {
       "id": "ca009",
       "displayName": "CA009-Global-IdentityProtection-AnyApp-AnyPlatform-Block-HighUserRisk",
+      "description": "Hohes Benutzerrisiko blockieren. Eigene Regel, nicht mit dem Anmelderisiko kombiniert.",
       "state": "enabled",
       "conditions": {
         "applications": {
@@ -244,13 +228,12 @@
           "all"
         ],
         "userRiskLevels": [
-          "high",
-          "medium"
+          "high"
         ]
       },
       "controls": {
         "grantControls": {
-          "operator": "AND",
+          "operator": "OR",
           "builtInControls": [
             "block"
           ]
