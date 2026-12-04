@@ -1,0 +1,186 @@
+{
+  "id": "ca-internals",
+  "displayName": "CA-Internals",
+  "state": "enabled",
+  "createdDateTime": "2026-12-04T09:00:00Z",
+  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "tags": [
+    "standards",
+    "CIS",
+    "CISA",
+    "NCSC",
+    "Entra-Standard"
+  ],
+  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
+  "sharedConditions": {
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "Break-glass"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "ca202",
+      "displayName": "CA202-Internals-IdentityProtection-AllApps-WindowsMacOS-SigninFrequency-UnmanagedDevices",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "platforms": {
+          "includePlatforms": [
+            "windows",
+            "macOS"
+          ]
+        }
+      },
+      "controls": {
+        "sessionControls": {
+          "signInFrequency": {
+            "isEnabled": true,
+            "type": "hours",
+            "value": 4,
+            "frequencyInterval": "timeBased"
+          }
+        }
+      }
+    },
+    {
+      "id": "ca203",
+      "displayName": "CA203-Internals-AppProtection-MicrosoftIntuneEnrollment-AnyPlatform-MFA",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "d4ebce55-015a-49b5-a083-c84d1797ae8c"
+          ]
+        }
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "mfa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca204",
+      "displayName": "CA204-Internals-AttackSurfaceReduction-AllApps-AnyPlatform-BlockUnknownPlatforms",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "platforms": {
+          "includePlatforms": [
+            "unknown"
+          ]
+        }
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "block"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca205",
+      "displayName": "CA205-Internals-BaseProtection-AnyApp-Windows-CompliantorAADHJ",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "platforms": {
+          "includePlatforms": [
+            "windows"
+          ]
+        }
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "compliantDevice",
+            "domainJoinedDevice"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca206",
+      "displayName": "CA206-Internals-IdentityProtection-AllApps-AnyPlatform-PersistentBrowser",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "controls": {
+        "sessionControls": {
+          "persistentBrowser": {
+            "isEnabled": true,
+            "mode": "never"
+          }
+        }
+      }
+    },
+    {
+      "id": "ca208",
+      "displayName": "CA208-Internals-BaseProtection-AnyApp-MacOS-Compliant",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "platforms": {
+          "includePlatforms": [
+            "macOS"
+          ]
+        }
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "compliantDevice"
+          ]
+        }
+      }
+    }
+  ]
+}

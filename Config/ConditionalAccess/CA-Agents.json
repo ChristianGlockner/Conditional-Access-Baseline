@@ -1,0 +1,124 @@
+{
+  "id": "ca-agents",
+  "displayName": "CA-Agents",
+  "state": "enabled",
+  "createdDateTime": "2026-12-04T09:00:00Z",
+  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "tags": [
+    "standards",
+    "CIS",
+    "CISA",
+    "NCSC",
+    "Entra-Standard"
+  ],
+  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
+  "sharedConditions": {
+    "agents": {
+      "includeAgentUsers": [
+        "All"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "ca501",
+      "displayName": "CA501-Agents-IdentityProtection-AnyApp-AnyPlatform-Block-HighRiskAgent",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "userRiskLevels": [
+          "high"
+        ]
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "block"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca502",
+      "displayName": "CA502-Agents-AttackSurfaceReduction-AllAgentIdentities-AllAgentResources-BLOCK",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "block"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca503",
+      "displayName": "CA503-Agents-BaseProtection-AllAgentUsers-RequireCompliantDevice",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "compliantDevice"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca505",
+      "displayName": "CA505-Agents-AttackSurfaceReduction-AllAgentUsers-AllResources-RequireCompliantNetwork",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "locations": {
+          "includeLocations": [
+            "Compliant-Network"
+          ]
+        }
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "block"
+          ]
+        }
+      }
+    }
+  ]
+}

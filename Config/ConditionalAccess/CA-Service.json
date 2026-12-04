@@ -1,0 +1,78 @@
+{
+  "id": "ca-service",
+  "displayName": "CA-Service",
+  "state": "enabled",
+  "createdDateTime": "2026-12-04T09:00:00Z",
+  "modifiedDateTime": "2026-12-04T09:00:00Z",
+  "tags": [
+    "standards",
+    "CIS",
+    "CISA",
+    "NCSC",
+    "Entra-Standard"
+  ],
+  "description": "Standards baseline. Replace Break-glass, Service-Accounts, Allowed-Countries, Trusted-Locations and Compliant-Network with the named groups and locations of the tenant.",
+  "sharedConditions": {
+    "users": {
+      "includeGroups": [
+        "Service-Accounts"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "ca300",
+      "displayName": "CA300-Service-IdentityProtection-AnyApp-AnyPlatform-MFA",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "mfa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca301",
+      "displayName": "CA301-Service-AttackSurfaceReduction-AllApps-AnyPlatform-BlockUntrustedLocations",
+      "state": "enabled",
+      "conditions": {
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "locations": {
+          "includeLocations": [
+            "All"
+          ],
+          "excludeLocations": [
+            "Trusted-Locations"
+          ]
+        }
+      },
+      "controls": {
+        "grantControls": {
+          "operator": "AND",
+          "builtInControls": [
+            "block"
+          ]
+        }
+      }
+    }
+  ]
+}
